@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mining Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-container">
+        <div class="top-bar">
+            <div class="stat" style="width: 80px;">
+                <span class="label">Alt:</span>
+                <span class="value" id="altitude-display">0</span>
+            </div>
+            <div class="stat">
+                <span class="label">Money:</span>
+                <span class="value" id="money-display">$0</span>
+            </div>
+            <div class="stat">
+                <img src="pickaxe.png" alt="Pickaxe" class="icon" id="equipped-pickaxe-icon">
+                <span class="value" id="durability-display">30/30</span>
+            </div>
+        </div>
+        <div class="action-bar">
+            <button id="respawn-btn" style="display: none; margin-right: 10px;">Respawn</button>
+            <button id="area-btn" style="display: none; margin-right: 10px;">To Deepslate</button>
+            <button id="shop-btn">Shop</button>
+            <button id="leaderboard-btn" style="margin-left: 10px;">Leaderboard</button>
+        </div>
+        <button id="admin-btn" style="display: none; position: absolute; bottom: 20px; left: 20px; pointer-events: auto; z-index: 50; background-color: #f44336; border-color: #d32f2f; box-shadow: 0 6px 0 #b71c1c;">Admin</button>
+        <div id="ability-container">
+            <div id="ability-q-btn" class="ability-btn" style="display: none;">
+                <span>Q</span>
+                <div id="ability-q-cooldown-overlay" class="ability-cooldown-overlay"></div>
+            </div>
+            <div id="ability-btn" class="ability-btn">
+                <span>E</span>
+                <div id="ability-cooldown-overlay" class="ability-cooldown-overlay"></div>
+            </div>
+        </div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    
+    <div id="leaderboard-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Leaderboard</h2>
+            <div id="leaderboard-container"></div>
+            <button id="close-leaderboard-btn" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <div id="shop-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Shop</h2>
+            <div class="shop-tabs">
+                <button id="tab-pickaxes" class="tab-btn active">Pickaxes</button>
+                <button id="tab-upgrades" class="tab-btn">Upgrades</button>
+                <button id="tab-worlds" class="tab-btn">Worlds</button>
+            </div>
+            <div id="shop-items"></div>
+            <button id="close-shop-btn" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Admin Panel</h2>
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="announcement-input" placeholder="Global Announcement..." style="width: 100%; padding: 10px; font-family: inherit; background: #333; color: white; border: 2px solid #555; border-radius: 4px; font-size: 1rem;">
+            </div>
+            <button id="send-announcement-btn" style="width: 100%; margin-bottom: 15px; background-color: #2196F3; border-color: #1976D2; box-shadow: 0 6px 0 #0D47A1;">Send Announcement</button>
+            <div style="margin-bottom: 15px;">
+                <select id="admin-give-pickaxe-select" style="width: 100%; padding: 10px; font-family: inherit; background: #333; color: white; border: 2px solid #555; border-radius: 4px; font-size: 1rem;">
+                </select>
+            </div>
+            <button id="give-pickaxe-btn" style="width: 100%; margin-bottom: 10px; background-color: #9c27b0; border-color: #7b1fa2; box-shadow: 0 6px 0 #4a148c;">Give Pickaxe to All</button>
+            <button id="close-admin-btn" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <div id="loading">Loading Assets...</div>
+    <div id="start-overlay">Tap to Start Game</div>
+
+    <script type="module" src="game.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
